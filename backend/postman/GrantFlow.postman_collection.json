@@ -1,0 +1,3525 @@
+{
+  "info": {
+    "name": "GrantFlow API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Log in as a role first (Auth folder) - the token is saved automatically. Replace {{proposalId}}, {{callId}} etc. in the collection variables."
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Create an account (any role except admin)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Researcher\",\n  \"email\": \"new@example.com\",\n  \"password\": \"Passw0rd!\",\n  \"role\": \"researcher\",\n  \"department_id\": 1,\n  \"expertise\": \"climate, data\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as researcher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"researcher@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as researcher2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"researcher2@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as supervisor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supervisor@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as supervisor2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supervisor2@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as reviewer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"reviewer@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as reviewer2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"reviewer2@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as ethics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ethics@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Returns a JWT; the Postman test saves it to {{token}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"finance@grantflow.test\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d=pm.response.json();",
+                  "if(d.data&&d.data.token){pm.collectionVariables.set('token',d.data.token);}",
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "query": []
+            },
+            "description": "Role: any. Profile of the signed-in user"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "profile"
+              ],
+              "query": []
+            },
+            "description": "Role: any. Update expertise and previous grants",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expertise\": \"climate, remote sensing\",\n  \"previous_grants\": \"Seed grant 2023\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Setup",
+      "item": [
+        {
+          "name": "Meta (departments, templates)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/meta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "meta"
+              ],
+              "query": []
+            },
+            "description": "Role: public. Lookup data for forms"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users?q=&role=&page=1&limit=10&sort=name{{asc}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "role",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "name:asc"
+                }
+              ]
+            },
+            "description": "Role: admin. Search, filter, sort, paginate users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Change role or deactivate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"reviewer\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Department with approval authority",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Physics\",\n  \"approver_id\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/departments/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Change approver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Physics\",\n  \"approver_id\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create proposal template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "templates"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Configurable required sections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Short template\",\n  \"required_fields\": [\n    \"abstract\",\n    \"objectives\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "User directory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/directory?q=omar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "directory"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "omar"
+                }
+              ]
+            },
+            "description": "Role: researcher. Find people to invite to a team"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Calls",
+      "item": [
+        {
+          "name": "List calls",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calls?status=open&q=&area=&sort=deadline{{asc}}&page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calls"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "open"
+                },
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "area",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "deadline:asc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Role: any. Search, filter, sort, paginate"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get call",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calls/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calls",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: any. Includes criteria and required documents"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create call",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calls",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calls"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Funding call with eligibility, ceiling, deadline, documents, criteria",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ocean Science Grant\",\n  \"research_area\": \"Environment\",\n  \"description\": \"Marine research\",\n  \"eligibility\": \"Faculty\",\n  \"budget_ceiling\": 50000,\n  \"deadline\": \"2027-08-31\",\n  \"review_mode\": \"blind\",\n  \"template_id\": 1,\n  \"required_documents\": [\n    \"CV\",\n    \"Quotation\"\n  ],\n  \"criteria\": [\n    {\n      \"name\": \"Novelty\",\n      \"weight\": 2,\n      \"max_score\": 10\n    },\n    {\n      \"name\": \"Feasibility\",\n      \"weight\": 1,\n      \"max_score\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update / close call",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calls/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calls",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Edit fields or close",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive call",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calls/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calls",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Soft delete"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restore call",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calls/{{id}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calls",
+                "{{id}}",
+                "restore"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Undo archive"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Proposals",
+      "item": [
+        {
+          "name": "List proposals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals?status=&q=&call_id=&sort=created{{desc}}&page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "call_id",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "created:desc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Role: any. Role-scoped list with search/filter/sort/pagination"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create proposal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals"
+              ],
+              "query": []
+            },
+            "description": "Role: researcher. Starts a draft; supervisor comes from the department approver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"call_id\": 1,\n  \"title\": \"My new research proposal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get proposal (detail)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: access-checked. Everything about one proposal; blind review hides the applicant from reviewers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update draft",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Only in draft or revision_requested",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"abstract\": \"...\",\n  \"objectives\": \"...\",\n  \"methodology\": \"...\",\n  \"timeline\": \"...\",\n  \"outcomes\": \"...\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save budget lines",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "budget"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Replaces all lines in one transaction; ceiling checked on submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lines\": [\n    {\n      \"head\": \"personnel\",\n      \"description\": \"Research assistant\",\n      \"amount\": 20000\n    },\n    {\n      \"head\": \"equipment\",\n      \"description\": \"Laptop\",\n      \"amount\": 3000\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invite team member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/team",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "team"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Notifies the member if registered",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Lena Park\",\n  \"email\": \"reviewer@grantflow.test\",\n  \"role\": \"co-investigator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove team member",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/team/{{tid}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "team",
+                "{{tid}}"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "documents"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Versioned; 10 MB; pdf/images/office/text",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "category",
+                  "value": "cv",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Download document",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/documents/{{docId}}/download",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "documents",
+                "{{docId}}",
+                "download"
+              ],
+              "query": []
+            },
+            "description": "Role: access-checked. Protected download"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove document",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/documents/{{docId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "documents",
+                "{{docId}}"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Soft delete"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit for approval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/submit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "submit"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Runs completeness, ceiling, required-document and deadline checks"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supervisor decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/supervisor-decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "supervisor-decision"
+              ],
+              "query": []
+            },
+            "description": "Role: supervisor. Approve to review or return for revision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approve\": true,\n  \"note\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suggest reviewers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/suggest-reviewers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "suggest-reviewers"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Ranked by expertise keywords and workload"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign reviewer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/reviewers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "reviewers"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. Blocks team members and owner",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewer_id\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit review / declare COI",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/review",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "review"
+              ],
+              "query": []
+            },
+            "description": "Role: reviewer. Criteria-based scoring or conflict-of-interest declaration",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"coi\": false,\n  \"comments\": \"Solid proposal\",\n  \"scores\": [\n    {\n      \"criterion_id\": 1,\n      \"score\": 8\n    },\n    {\n      \"criterion_id\": 2,\n      \"score\": 7\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Final decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "decision"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. awarded | rejected | revision_requested; creates the award budget",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"awarded\",\n  \"amount\": 40000,\n  \"note\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Award letter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/award-letter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "award-letter"
+              ],
+              "query": []
+            },
+            "description": "Role: access-checked. Printable HTML"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compliance score",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/compliance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "compliance"
+              ],
+              "query": []
+            },
+            "description": "Role: not reviewer. Rule-based score"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Similarity check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/similarity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "similarity"
+              ],
+              "query": []
+            },
+            "description": "Role: supervisor/reviewer. Placeholder for a plagiarism API"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive proposal",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Draft only (soft delete)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restore proposal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "restore"
+              ],
+              "query": []
+            },
+            "description": "Role: admin. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ethics",
+      "item": [
+        {
+          "name": "List ethics applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ethics?status=submitted&risk_category=&sort=created{{desc}}&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ethics"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "submitted"
+                },
+                {
+                  "key": "risk_category",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "created:desc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Role: ethics/researcher. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit ethics application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/ethics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "ethics"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Awarded proposals only",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"risk_category\": \"low\",\n  \"description\": \"Interviews with district officers\",\n  \"checklist\": {\n    \"consent_obtained\": true,\n    \"data_protection\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ethics decision",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ethics/{{id}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ethics",
+                "{{id}}",
+                "decision"
+              ],
+              "query": []
+            },
+            "description": "Role: ethics. approved | conditional | revision_requested | rejected",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"note\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "item": [
+        {
+          "name": "Release installment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/installments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "installments"
+              ],
+              "query": []
+            },
+            "description": "Role: finance. Needs ethics approval; cannot exceed award",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Installment 1\",\n  \"amount\": 10000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "expenses"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"head\": \"travel\",\n  \"amount\": 500,\n  \"description\": \"Conference travel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List expenses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expenses?status=pending&q=&sort=created{{desc}}&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                },
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "created:desc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Role: finance/researcher. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Expense decision",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expenses/{{id}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses",
+                "{{id}}",
+                "decision"
+              ],
+              "query": []
+            },
+            "description": "Role: finance. Checks head budget and released funds in a transaction",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"note\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request budget transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/transfers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "transfers"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from_head\": \"consumables\",\n  \"to_head\": \"travel\",\n  \"amount\": 300,\n  \"reason\": \"More fieldwork needed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List transfers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/transfers?status=pending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transfers"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                }
+              ]
+            },
+            "description": "Role: finance/researcher. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Transfer decision",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/transfers/{{id}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transfers",
+                "{{id}}",
+                "decision"
+              ],
+              "query": []
+            },
+            "description": "Role: finance. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"note\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark unused funds returned",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/closure/returned",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "closure",
+                "returned"
+              ],
+              "query": []
+            },
+            "description": "Role: finance. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Monitoring",
+      "item": [
+        {
+          "name": "Add milestone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/milestones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "milestones"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Dataset ready\",\n  \"description\": \"\",\n  \"due_date\": \"2027-03-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complete milestone",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/milestones/{{id}}/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "milestones",
+                "{{id}}",
+                "complete"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "File progress report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "reports"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. technical | financial",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"technical\",\n  \"period\": \"Month 1-3\",\n  \"summary\": \"Data collection is complete.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request extension / scope change",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/extensions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "extensions"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"extension\",\n  \"reason\": \"Fieldwork delayed by floods\",\n  \"new_end_date\": \"2027-12-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Extension decision",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/extensions/{{id}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "extensions",
+                "{{id}}",
+                "decision"
+              ],
+              "query": []
+            },
+            "description": "Role: supervisor. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"note\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Log research output",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/outputs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "outputs"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. dataset | software | paper | patent | thesis",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"paper\",\n  \"title\": \"Flood mapping with small models\",\n  \"url\": \"\",\n  \"citations\": 0,\n  \"acknowledged\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update output",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/outputs/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "outputs",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Publication acknowledgement",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acknowledged\": true,\n  \"citations\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive output",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/outputs/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "outputs",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Soft delete"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Close grant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proposals/{{id}}/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proposals",
+                "{{id}}",
+                "close"
+              ],
+              "query": []
+            },
+            "description": "Role: owner. Computes unused funds",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"final_report\": \"All objectives were met and the dataset was published.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Dashboard (role-specific)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "dashboard"
+              ],
+              "query": []
+            },
+            "description": "Role: any. KPIs, pending actions, chart data"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports/analytics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "analytics"
+              ],
+              "query": []
+            },
+            "description": "Role: admin/supervisor/finance/ethics. Funding, utilization, success rates, workload, portfolio, alerts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CSV: budget utilization",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports/budget-utilization.csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "budget-utilization.csv"
+              ],
+              "query": []
+            },
+            "description": "Role: supervisor/finance. Download"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CSV: funding by department",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports/funding-by-department.csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "funding-by-department.csv"
+              ],
+              "query": []
+            },
+            "description": "Role: supervisor/finance. Download"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CSV: reviewer workload",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports/reviewer-workload.csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "reviewer-workload.csv"
+              ],
+              "query": []
+            },
+            "description": "Role: supervisor/finance. Download"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CSV: all proposals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reports/proposals.csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "proposals.csv"
+              ],
+              "query": []
+            },
+            "description": "Role: supervisor/finance. Download"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications?unread=true&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "unread",
+                  "value": "true"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Role: any. meta.unread has the unread count"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/{{id}}/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{id}}",
+                "read"
+              ],
+              "query": []
+            },
+            "description": "Role: any. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark all read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/read-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "read-all"
+              ],
+              "query": []
+            },
+            "description": "Role: any. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "Audit log",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/audit?q=&entity_type=&from=&to=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "audit"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "entity_type",
+                  "value": ""
+                },
+                {
+                  "key": "from",
+                  "value": ""
+                },
+                {
+                  "key": "to",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Role: finance/admin. Append-only log"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": []
+            },
+            "description": "Role: public. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Request succeeded or failed with a clear message',function(){pm.expect(pm.response.code).to.be.below(500);});",
+                  "pm.test('Consistent JSON shape',function(){if(pm.response.headers.get('Content-Type').includes('json')){pm.expect(pm.response.json()).to.have.property('success');}});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "tid",
+      "value": "1"
+    },
+    {
+      "key": "docId",
+      "value": "1"
+    },
+    {
+      "key": "proposalId",
+      "value": "1"
+    },
+    {
+      "key": "callId",
+      "value": "1"
+    }
+  ]
+}
