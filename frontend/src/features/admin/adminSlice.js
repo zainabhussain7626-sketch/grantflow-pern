@@ -12,35 +12,78 @@ export const usersReducer = u.reducer;
 
 export const fetchMeta = guarded(
     'admin/meta',
-    async () => (await api('/meta')).data
+    async () => {
+        const response = await api('/meta');
+
+        if (!response.success) {
+            throw new Error(response.message || 'Could not load application data.');
+        }
+
+        const data = response.data || {};
+
+        return {
+            departments: Array.isArray(data.departments)
+                ? data.departments
+                : [],
+            templates: Array.isArray(data.templates)
+                ? data.templates
+                : []
+        };
+    }
 );
 
 export const adminAction = guarded(
     'admin/action',
-    async ({ path, method = 'POST', body }, d) => {
-        const r = await api(path, { method, body });
+    async ({ path, method = 'POST', body }, dispatch) => {
+        const response = await api(path, { method, body });
 
-        d(notify(r.message));
+        dispatch(notify(response.message || 'Action completed successfully.'));
 
-        await d(fetchMeta());
+        await dispatch(fetchMeta());
 
-        return r.data;
+        return response.data;
     }
 );
 
-export default createSlice({
+const initialState = {
+    departments: [],
+    templates: [],
+    loading: false,
+    error: null
+};
+
+const metaSlice = createSlice({
     name: 'meta',
 
-    initialState: {
-        departments: [],
-        templates: []
-    },
+    initialState,
 
     reducers: {},
 
-    extraReducers: b =>
-        b.addCase(fetchMeta.fulfilled, (s, a) => {
-            s.departments = a.payload.departments;
-            s.templates = a.payload.templates;
-        })
-}).reducer;
+    extraReducers: builder => {
+        builder
+            .addCase(fetchMeta.pending, state => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(fetchMeta.fulfilled, (state, action) => {
+                state.loading = false;
+
+                const data = action.payload || {};
+
+                state.departments = Array.isArray(data.departments)
+                    ? data.departments
+                    : [];
+
+                state.templates = Array.isArray(data.templates)
+                    ? data.templates
+                    : [];
+            })
+            .addCase(fetchMeta.rejected, (state, action) => {
+                state.loading = false;
+                state.error =
+                    action.error?.message || 'Could not load application data.';
+            });
+    }
+});
+
+export default metaSlice.reducer;

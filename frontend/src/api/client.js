@@ -1,8 +1,8 @@
 
-const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '') + '/api'; // set VITE_API_URL when the API is hosted on another domain
+const BASE =
+    (import.meta.env.VITE_API_URL || '').replace(/\/$/, '') + '/api';
 
-// Single place that talks to the backend: adds the JWT, unwraps errors into readable messages.
-export const qs = o => {
+export const qs = (o) => {
     const p = new URLSearchParams();
 
     Object.entries(o || {}).forEach(([k, v]) => {
@@ -12,82 +12,111 @@ export const qs = o => {
     });
 
     const s = p.toString();
-
     return s ? '?' + s : '';
 };
 
-const headers = json => {
-    const t = localStorage.getItem('gf');
+const headers = (json = false) => {
+    const token = localStorage.getItem('gf');
 
     return {
         ...(json ? { 'Content-Type': 'application/json' } : {}),
-        ...(t ? { Authorization: 'Bearer ' + t } : {})
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
     };
 };
 
 export async function api(path, { method = 'GET', body } = {}) {
     const form = body instanceof FormData;
 
-    const r = await fetch(BASE + path, {
-        method,
-        headers: headers(!form && body !== undefined),
-        body: body === undefined
-            ? undefined
-            : form
-                ? body
-                : JSON.stringify(body)
-    });
+    let response;
 
-    const d = await r.json().catch(() => ({}));
+    try {
+        response = await fetch(BASE + path, {
+            method,
+            headers: headers(!form && body !== undefined),
+            body:
+                body === undefined
+                    ? undefined
+                    : form
+                        ? body
+                        : JSON.stringify(body),
+            cache: 'no-store'
+        });
+    } catch (error) {
+        throw new Error(
+            'Cannot connect to GrantFlow API. Please check your internet connection.'
+        );
+    }
 
-    if (!r.ok) {
-        if (r.status === 401 && localStorage.getItem('gf')) {
+    const contentType = response.headers.get('content-type') || '';
+
+    let data = {};
+
+    if (contentType.includes('application/json')) {
+        data = await response.json().catch(() => ({}));
+    } else {
+        const text = await response.text().catch(() => '');
+        data = { message: text };
+    }
+
+    if (!response.ok) {
+        if (response.status === 401 && localStorage.getItem('gf')) {
             localStorage.removeItem('gf');
             window.dispatchEvent(new Event('gf-logout'));
         }
 
-        throw new Error(
-            d.errors?.length
-                ? d.errors.map(e => e.message).join('. ')
-                : d.message || 'Request failed'
-        );
+        const message =
+            data.errors?.length
+                ? data.errors.map(e => e.message).join('. ')
+                : data.message ||
+                  `Request failed (${response.status})`;
+
+        throw new Error(message);
     }
 
-    return d;
+    return data;
 }
 
-// Downloads a protected file (CSV report, uploaded document) with the login token.
 export async function download(path, name) {
-    const r = await fetch(BASE + path, {
-        headers: headers()
+    const response = await fetch(BASE + path, {
+        headers: headers(),
+        cache: 'no-store'
     });
 
-    if (!r.ok) {
-        const d = await r.json().catch(() => ({}));
-        throw new Error(d.message || 'Download failed');
+    if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.message || `Download failed (${response.status})`);
     }
 
-    const u = URL.createObjectURL(await r.blob());
+    const url = URL.createObjectURL(await response.blob());
 
     const a = document.createElement('a');
-    a.href = u;
+    a.href = url;
     a.download = name;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
 
-    URL.revokeObjectURL(u);
+    URL.revokeObjectURL(url);
 }
 
 export async function openHtml(path) {
-    const r = await fetch(BASE + path, {
-        headers: headers()
+    const response = await fetch(BASE + path, {
+        headers: headers(),
+        cache: 'no-store'
     });
 
-    if (!r.ok) {
+    if (!response.ok) {
         throw new Error('Could not open the document');
     }
 
+    const html = await response.text();
     const w = window.open('', '_blank');
 
-    w.document.write(await r.text());
+    if (!w) {
+        throw new Error('Please allow pop-ups to open this document.');
+    }
+
+    w.document.open();
+    w.document.write(html);
     w.document.close();
 }
