@@ -1,14 +1,18 @@
 
-const { Pool } = require('@neondatabase/serverless');
+const { Pool, neonConfig } = require('@neondatabase/serverless');
+const ws = require('ws');
 const { types } = require('pg');
 const c = require('./config');
 
-// Preserve the existing PostgreSQL data type parsers
+// Configure WebSocket for Node.js 18
+neonConfig.webSocketConstructor = ws;
+
+// Preserve PostgreSQL data type parsers
 types.setTypeParser(1700, parseFloat);
 types.setTypeParser(20, value => parseInt(value, 10));
 types.setTypeParser(1082, value => value);
 
-// Connect using Neon's WebSocket driver
+// Connect to Neon PostgreSQL
 const pool = new Pool({
   connectionString: c.databaseUrl,
   types
