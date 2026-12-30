@@ -12,11 +12,11 @@ pool.query('SELECT 1')
             app.get('/', (req, res) => {
     res.send('GrantFlow API is running successfully!');
 });
-            app.listen(cfg.port, '0.0.0.0', () => {
-                console.log(
-                    'GrantFlow API running on port ' + cfg.port
-                );
-            });
+            const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`GrantFlow API running on port ${PORT}`);
+});
         }
     })
     .catch(error => {
