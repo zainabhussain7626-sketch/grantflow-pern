@@ -10,11 +10,11 @@ pool.query('SELECT 1')
 
         // Start local server only
         if (require.main === module) {
-            app.listen(cfg.port, () =>
-                console.log(
-                    'GrantFlow API running on http://localhost:' + cfg.port
-                )
-            );
+           app.listen(cfg.port, '0.0.0.0', () =>
+    console.log(
+        'GrantFlow API running on port ' + cfg.port
+    )
+);
         }
     })
     .catch(e => {
