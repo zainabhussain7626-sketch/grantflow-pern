@@ -9,6 +9,9 @@ pool.query('SELECT 1')
         console.log('PostgreSQL connected successfully');
 
         if (require.main === module) {
+            app.get('/', (req, res) => {
+    res.send('GrantFlow API is running successfully!');
+});
             app.listen(cfg.port, '0.0.0.0', () => {
                 console.log(
                     'GrantFlow API running on port ' + cfg.port
