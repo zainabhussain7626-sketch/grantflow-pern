@@ -8,19 +8,18 @@ pool.query('SELECT 1')
     .then(() => {
         console.log('PostgreSQL connected successfully');
 
-        // Start local server only
         if (require.main === module) {
-           app.listen(cfg.port, '0.0.0.0', () =>
-    console.log(
-        'GrantFlow API running on port ' + cfg.port
-    )
-);
+            app.listen(cfg.port, '0.0.0.0', () => {
+                console.log(
+                    'GrantFlow API running on port ' + cfg.port
+                );
+            });
         }
     })
-    .catch(e => {
+    .catch(error => {
         console.error(
             'Cannot connect to PostgreSQL. Check DATABASE_URL.\n' +
-            e.message
+            error.message
         );
 
         if (require.main === module) {
